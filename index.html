@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সংখ্যা পদ্ধতির রূপান্তর · HSC ICT · Binary Academy</title>
+<meta name="description" content="HSC ICT অধ্যায় ৩: সংখ্যা পদ্ধতির ১২টি রূপান্তর, 1-এর ও 2-এর পরিপূরক, যোগ-বিয়োগ ও যেকোনো বেস, ধাপে ধাপে।">
+<meta name="theme-color" content="#1B365D">
+<link rel="icon" href="assets/ba-favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/AnekBangla-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Poppins-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/board.css">
+<link rel="stylesheet" href="css/conv.css">
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- cover -->
+<section class="slide title no-chrome" id="cover" data-title="প্রচ্ছদ">
+  <div class="cv">
+    <div class="cv-txt">
+      <img class="cv-logo" src="assets/ba-logo-horizontal-color.svg" alt="Binary Academy">
+      <p class="cv-kick">HSC ICT · অধ্যায় ৩</p>
+      <h1>রূপান্তর</h1>
+      <p class="cv-en">Number Conversion</p>
+      <p class="cv-lead">১২টি রূপান্তর · পরিপূরক · যেকোনো বেস</p>
+      <p class="cv-go"><kbd>→</kbd> বা <kbd>Space</kbd> চাপো</p>
+    </div>
+    <div class="cvc" id="cvc">
+      <div class="cvc-h">একই সংখ্যা, চার রূপ</div>
+      <div class="cvc-rows"></div>
+    </div>
+  </div>
+</section>
+
+<!-- all 12 in one table; each cell opens its slide -->
+<section class="slide" id="map" data-title="১২টি রূপান্তর এক নজরে">
+  <div class="body">
+    <div class="eyebrow"><span class="bn">যেকোনো ঘরে ক্লিক করো</span></div>
+    <h2>১২টি রূপান্তর, ৪টি নিয়ম</h2>
+    <div class="mp"></div>
+  </div>
+</section>
+
+<!-- 1: place value. The 12 solver slides are added by js/conv.js right after their method slide -->
+<section class="slide" id="m1" data-g="m1" data-start="স্থানীয় মান" data-title="নিয়ম ১: স্থানীয় মান" data-sec="০১ · স্থানীয় মান">
+  <div class="body">
+    <div class="eyebrow"><span class="bn">নিয়ম ১ · যেকোনো → ডেসিমাল</span></div>
+    <h2>অঙ্ক × Base<sup>n</sup>, তারপর যোগ</h2>
+    <table class="mt pw n">
+      <tr><th></th><th>n = 2</th><th>1</th><th>0</th><th class="dot">.</th><th>−1</th><th>−2</th></tr>
+      <tr class="f"><td class="bn">বাইনারি</td><td>4</td><td>2</td><td>1</td><td class="dot">.</td><td>1/2</td><td>1/4</td></tr>
+      <tr class="f"><td class="bn">অক্টাল</td><td>64</td><td>8</td><td>1</td><td class="dot">.</td><td>1/8</td><td>1/64</td></tr>
+      <tr class="f"><td class="bn">হেক্সা</td><td>256</td><td>16</td><td>1</td><td class="dot">.</td><td>1/16</td><td>1/256</td></tr>
+    </table>
+    <div class="mt hx n f"><span><b>A</b>10</span><span><b>B</b>11</span><span><b>C</b>12</span><span><b>D</b>13</span><span><b>E</b>14</span><span><b>F</b>15</span></div>
+  </div>
+</section>
+
+<!-- 2: division and multiplication -->
+<section class="slide" id="m2" data-g="m2" data-start="ভাগ ও গুণ" data-title="নিয়ম ২: ভাগ ও গুণ" data-sec="০২ · ভাগ ও গুণ">
+  <div class="body">
+    <div class="eyebrow"><span class="bn">নিয়ম ২ · ডেসিমাল → যেকোনো</span></div>
+    <h2>পূর্ণাংশে ভাগ, ভগ্নাংশে গুণ</h2>
+    <div class="two">
+      <div class="mt big"><h3>পূর্ণাংশ</h3><div class="op n">÷ Base</div><p>ভাগশেষ লেখো</p><div class="dir up"><i>↑</i>নিচ থেকে উপরে পড়ো</div></div>
+      <div class="mt big f"><h3>ভগ্নাংশ</h3><div class="op n">× Base</div><p>পূর্ণাংশ লেখো</p><div class="dir"><i>↓</i>উপর থেকে নিচে পড়ো</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3: bit groups -->
+<section class="slide" id="m3" data-g="m3" data-start="বিটের দল" data-title="নিয়ম ৩: বিটের দল" data-sec="০৩ · বিটের দল">
+  <div class="body">
+    <div class="eyebrow"><span class="bn">নিয়ম ৩ · বাইনারি ↔ অক্টাল, হেক্সা</span></div>
+    <h2>অক্টাল ৩ বিট, হেক্সা ৪ বিট</h2>
+    <div class="two lk">
+      <div class="mt"><h3>অক্টাল <span class="n">4 2 1</span></h3><div class="lkt n o" data-bits="3"></div></div>
+      <div class="mt f"><h3>হেক্সা <span class="n">8 4 2 1</span></h3><div class="lkt n h" data-bits="4"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4: through binary -->
+<section class="slide" id="m4" data-g="m4" data-start="বাইনারির সেতু" data-title="নিয়ম ৪: বাইনারির সেতু" data-sec="০৪ · বাইনারির সেতু">
+  <div class="body">
+    <div class="eyebrow"><span class="bn">নিয়ম ৪ · অক্টাল ↔ হেক্সা</span></div>
+    <h2>মাঝখানে বাইনারি</h2>
+    <div class="mt brg">
+      <div class="nd"><b>অক্টাল</b><small class="n">8</small></div>
+      <div class="lk"><span>৩ বিট</span><i>⇄</i></div>
+      <div class="nd mid"><b>বাইনারি</b><small class="n">2</small></div>
+      <div class="lk"><span>৪ বিট</span><i>⇄</i></div>
+      <div class="nd"><b>হেক্সা</b><small class="n">16</small></div>
+    </div>
+    <div class="two stp">
+      <div class="mt f"><i class="n">1</i>অঙ্ক ভেঙে বিট</div>
+      <div class="mt f"><i class="n">2</i>বিট সাজিয়ে নতুন অঙ্ক</div>
+    </div>
+  </div>
+</section>
+
+<!-- practice, part 1 -->
+<section class="slide" id="practice" data-part="0" data-title="অনুশীলন: ১২টি রূপান্তর" data-sec="অনুশীলন">
+  <div class="body">
+    <div class="kh-top"><div><div class="eyebrow"><span class="bn">আগে খাতায় করো, তারপর ক্লিক</span></div><h2>অনুশীলন: রূপান্তর</h2></div>
+      <div class="stepbar"><button class="kb rs">↺ নতুন প্রশ্ন</button><button class="kb nx">উত্তর ▸</button></div></div>
+    <div class="pq" data-w="practice"></div>
+  </div>
+</section>
+
+<!-- 5: complements. Solver slides of parts 5–7 come from js/more.js -->
+<section class="slide" id="m5" data-g="m5" data-start="পরিপূরক" data-title="নিয়ম ৫: 1-এর ও 2-এর পরিপূরক" data-sec="০৫ · পরিপূরক">
+  <div class="body">
+    <div class="eyebrow"><span class="bn">নিয়ম ৫ · Complement</span></div>
+    <h2>উল্টাও, তারপর 1 যোগ</h2>
+    <div class="two">
+      <div class="mt big sh"><h3>1-এর পরিপূরক</h3><div class="op n">0 ⇄ 1</div><p>প্রতিটি বিট উল্টাও</p></div>
+      <div class="mt big sh f"><h3>2-এর পরিপূরক</h3><div class="op n">1's + 1</div><p>উল্টে 1 যোগ</p></div>
+    </div>
+    <div class="two sgn">
+      <div class="mt f"><i class="n">0</i>চিহ্ন বিট 0 = ধনাত্মক (+)</div>
+      <div class="mt f"><i class="n">1</i>চিহ্ন বিট 1 = ঋণাত্মক (−)</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6: signed addition and subtraction -->
+<section class="slide" id="m6" data-g="m6" data-start="যোগ ও বিয়োগ" data-title="নিয়ম ৬: পরিপূরকে যোগ ও বিয়োগ" data-sec="০৬ · যোগ ও বিয়োগ">
+  <div class="body">
+    <div class="eyebrow"><span class="bn">নিয়ম ৬ · সব অঙ্কে একই ৪ ধাপ</span></div>
+    <h2 class="n">A − B = A + (−B)</h2>
+    <div class="four">
+      <div class="mt f"><i class="n">1</i><b>বিটে লেখো</b><span>৮ বিট, লাগলে ১৬</span></div>
+      <div class="mt f"><i class="n">2</i><b>শুধু ঋণাত্মকটির</b><span>2-এর পরিপূরক</span></div>
+      <div class="mt f"><i class="n">3</i><b>যোগ</b><span>বাড়তি ক্যারি বাদ</span></div>
+      <div class="mt f"><i class="n">4</i><b>চিহ্ন বিট দেখো</b><span>0 → উত্তর · 1 → আবার পরিপূরক</span></div>
+    </div>
+    <div class="mt rng n f"><span>৮ বিট</span><b>−128 … +127</b><span>১৬ বিট</span><b>−32768 … +32767</b></div>
+  </div>
+</section>
+
+<!-- 7: any base -->
+<section class="slide" id="m7" data-g="m7" data-start="যেকোনো বেস" data-title="নিয়ম ৭: যেকোনো বেস" data-sec="০৭ · যেকোনো বেস">
+  <div class="body">
+    <div class="eyebrow"><span class="bn">নিয়ম ৭ · বেস 3, 5, 7, 12 …</span></div>
+    <h2>মাঝখানে ডেসিমাল</h2>
+    <div class="mt brg any">
+      <div class="nd"><b>বেস p</b></div>
+      <div class="lk"><span class="n">× p<sup>n</sup></span><i>→</i></div>
+      <div class="nd mid"><b>ডেসিমাল</b><small class="n">10</small></div>
+      <div class="lk"><span class="n">÷ q</span><i>→</i></div>
+      <div class="nd"><b>বেস q</b></div>
+    </div>
+    <div class="mt dgs n f"><span><b>বেস 3</b>0 1 2</span><span><b>বেস 5</b>0 1 2 3 4</span><span><b>বেস 7</b>0 … 6</span><span><b>বেস 12</b>0 … 9, A, B</span></div>
+    <p class="nt f">সবচেয়ে বড় অঙ্ক = বেস − 1</p>
+  </div>
+</section>
+
+<!-- practice, part 2 -->
+<section class="slide" id="practice2" data-part="1" data-title="অনুশীলন: পরিপূরক ও যেকোনো বেস" data-sec="অনুশীলন">
+  <div class="body">
+    <div class="kh-top"><div><div class="eyebrow"><span class="bn">আগে খাতায় করো, তারপর ক্লিক</span></div><h2>অনুশীলন: পরিপূরক ও বেস</h2></div>
+      <div class="stepbar"><button class="kb rs">↺ নতুন প্রশ্ন</button><button class="kb nx">উত্তর ▸</button></div></div>
+    <div class="pq" data-w="practice"></div>
+  </div>
+</section>
+
+</div></div>
+<script src="js/numlib.js"></script>
+<script src="js/more.js"></script>
+<script src="js/conv.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/board.js"></script>
+</body>
+</html>

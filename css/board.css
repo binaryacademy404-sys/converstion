@@ -1,0 +1,68 @@
+/* Whiteboard: a pen layer over the 1600x900 stage.
+   Button in the bottom-left corner; the tool bar takes the footer's left side while it is open. */
+
+/* corner button */
+.wb-btn{position:absolute;left:20px;bottom:20px;width:44px;height:44px;border-radius:50%;z-index:6;
+  border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;display:grid;place-items:center;
+  box-shadow:0 2px 8px rgba(27,54,93,.12);transition:background .2s,color .2s,border-color .2s}
+.wb-btn:hover{background:var(--mist)}
+.wb-btn svg,.wb-bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wb-on .wb-btn{background:var(--navy);border-color:var(--navy);color:#fff}
+.on-dark:not(.wb-on) .wb-btn{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
+.on-dark.wb-on .wb-btn{background:var(--sky);border-color:var(--sky);color:var(--navy)}
+
+/* drawing layer: shows a slide's marks even when closed; takes the pen only when open */
+.wb{position:absolute;inset:0;z-index:4;pointer-events:none}
+.wb canvas{position:absolute;left:0;top:0;width:1600px;height:900px}
+.wb-on .wb{pointer-events:auto;cursor:none;touch-action:none}
+.wb-on .wb.bg-white{background:#fff}
+.wb-on .wb.bg-grid{background-color:#fff;
+  background-image:linear-gradient(#DCE8F2 1.5px,transparent 1.5px),linear-gradient(90deg,#DCE8F2 1.5px,transparent 1.5px);
+  background-size:40px 40px;background-position:-1px -1px}
+
+/* the pointer for pen, tablet and mouse: centred on the tip, above everything, never clickable */
+.wb-ptr{position:fixed;left:0;top:0;z-index:99;pointer-events:none;opacity:0;transition:opacity .18s}
+.wb-ptr.show{opacity:1}
+.wb-ptr i,.wb-ptr b{position:absolute;left:0;top:0;border-radius:50%;box-sizing:border-box;transform:translate(-50%,-50%)}
+.wb-ptr i{width:var(--ring);height:var(--ring);transition:width .12s,height .12s}
+.wb-ptr b{width:var(--nib);height:var(--nib);background:var(--c);opacity:var(--na)}
+.wb-ptr.ink i{border:2.5px solid var(--c);background:rgba(96,193,229,.16);box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px rgba(27,54,93,.35)}
+.wb-ptr.ink b{box-shadow:0 0 0 1px rgba(255,255,255,.9)}
+.wb-ptr.er i{display:none}
+.wb-ptr.er b{background:rgba(255,255,255,.55);border:2px solid var(--navy);box-shadow:0 0 0 1px #fff}
+.wb-ptr.spot i{background:rgba(215,38,61,.2);box-shadow:0 0 0 1.5px rgba(255,255,255,.75)}
+.wb-ptr.spot b{box-shadow:0 0 0 2px #fff}
+.wb-ptr.spot.down i{width:calc(var(--ring)*.72);height:calc(var(--ring)*.72)}
+/* while a pen is near: no second system cursor, and dragging the pen neither scrolls nor selects text */
+.pen-in,.pen-in *{cursor:none!important}
+.pen-in #deck{touch-action:none;user-select:none;-webkit-user-select:none}
+.pen-in #deck input,.pen-in #deck textarea{user-select:text;-webkit-user-select:text}
+
+/* tool bar: sits where the logo and section register are */
+/* vertical column in the left margin, rising from the corner button (slide content starts at x=80) */
+.wb-bar{position:absolute;left:13px;bottom:76px;width:58px;z-index:6;display:none;flex-direction:column;align-items:center;gap:3px;
+  padding:8px 0;background:#fff;border:1.5px solid var(--line);border-radius:18px;box-shadow:0 6px 20px rgba(27,54,93,.16);
+  font-family:var(--font);transform-origin:50% 100%}
+.wb-on .wb-bar{display:flex;animation:wbUp .24s var(--ease,ease-out) both}
+@keyframes wbUp{from{opacity:0;transform:translateY(14px) scaleY(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wb-on .wb-bar{animation:none}}
+.wb-bar .sep{width:30px;height:1.5px;background:var(--line);margin:3px 0;flex:none}
+.wb-bar button{width:40px;height:36px;flex:none;border:0;border-radius:11px;background:transparent;color:var(--navy);cursor:pointer;
+  display:grid;place-items:center;padding:0;font:600 13px var(--font)}
+.wb-bar button:hover{background:var(--mist)}
+.wb-bar button.on{background:var(--navy);color:#fff}
+.wb-bar button:disabled{opacity:.3;cursor:default;background:transparent}
+.wb-bar .sw{width:26px;height:26px;margin:1px 0;border-radius:50%;background:var(--c);
+  box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.12)}
+.wb-bar .sw:hover{background:var(--c);transform:scale(1.12)}
+.wb-bar .sw.on{background:var(--c);box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px var(--navy)}
+.wb-bar .sz{height:30px}
+.wb-bar .palm{color:var(--slate)}
+.wb-bar .palm.lit{background:var(--hi,#E2F4FB);color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--sky)}
+.wb-bar .palm.lit:hover{background:#D3EEF8}
+.wb-bar .sz i{display:block;border-radius:50%;background:currentColor}
+.wb-bar .seg{display:flex;flex-direction:column;background:var(--mist);border-radius:12px;padding:3px;gap:2px}
+.wb-bar .seg button{width:42px;height:30px;border-radius:9px;font-size:12.5px}
+.wb-bar .seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(27,54,93,.18)}
+
+@media print{.wb-btn,.wb-bar,.wb-ptr{display:none!important}}
